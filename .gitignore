@@ -1,0 +1,33 @@
+# Rust build output
+/target/
+
+# Local environment overrides and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Logs and runtime artifacts
+*.log
+*.pid
+*.pid.lock
+*.seed
+*.stackdump
+
+# Coverage and profiling output
+*.profraw
+*.profdata
+coverage/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local Codex metadata
+.codex/
+.codex

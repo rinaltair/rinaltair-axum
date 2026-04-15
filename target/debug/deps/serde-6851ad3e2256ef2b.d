@@ -1,0 +1,14 @@
+/mnt/External/Code/rust/axum template by chatgpt/target/debug/deps/serde-6851ad3e2256ef2b.d: /home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /mnt/External/Code/rust/axum\ template\ by\ chatgpt/target/debug/build/serde-22fe44f709a7cb0f/out/private.rs
+
+/mnt/External/Code/rust/axum template by chatgpt/target/debug/deps/libserde-6851ad3e2256ef2b.rlib: /home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /mnt/External/Code/rust/axum\ template\ by\ chatgpt/target/debug/build/serde-22fe44f709a7cb0f/out/private.rs
+
+/mnt/External/Code/rust/axum template by chatgpt/target/debug/deps/libserde-6851ad3e2256ef2b.rmeta: /home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /mnt/External/Code/rust/axum\ template\ by\ chatgpt/target/debug/build/serde-22fe44f709a7cb0f/out/private.rs
+
+/home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs:
+/home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs:
+/home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs:
+/home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs:
+/home/cachyos/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs:
+/mnt/External/Code/rust/axum\ template\ by\ chatgpt/target/debug/build/serde-22fe44f709a7cb0f/out/private.rs:
+
+# env-dep:OUT_DIR=/mnt/External/Code/rust/axum template by chatgpt/target/debug/build/serde-22fe44f709a7cb0f/out

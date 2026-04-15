@@ -1,0 +1,30 @@
+version: '3.9'
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: payment_gateway
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    depends_on:
+      - postgres
+    environment:
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8080
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/payment_gateway
+      DATABASE_MAX_CONNECTIONS: 10
+      JWT_SECRET: super-secret-change-me
+      JWT_EXP_MINUTES: 60
+      RUST_LOG: info
+    ports:
+      - "8080:8080"
+
+volumes:
+  pg_data:
