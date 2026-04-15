@@ -8,7 +8,7 @@ mod routes;
 mod services;
 mod utils;
 
-use std::net::SocketAddr;
+use std::net::{SocketAddr, ToSocketAddrs};
 
 use axum::Router;
 use config::{app::AppState, env::Env};
@@ -97,7 +97,7 @@ async fn main() -> anyhow::Result<()> {
 
     let env = Env::from_env()?;
 
-    let pool = PgPoolOptions::new()
+    let pohttp://localhost:8080/ol = PgPoolOptions::new()
         .max_connections(env.database_max_connections)
         .connect(&env.database_url)
         .await?;
@@ -122,7 +122,10 @@ async fn main() -> anyhow::Result<()> {
                 .layer(CorsLayer::permissive()),
         );
 
-    let addr: SocketAddr = format!("{}:{}", env.host, env.port).parse()?;
+    let addr: SocketAddr = (env.host.as_str(), env.port)
+        .to_socket_addrs()?
+        .next()
+        .ok_or_else(|| anyhow::anyhow!("could not resolve bind address"))?;
     tracing::info!("server running on {}", addr);
 
     let listener = tokio::net::TcpListener::bind(addr).await?;
