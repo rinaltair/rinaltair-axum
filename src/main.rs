@@ -22,6 +22,7 @@ use utoipa_swagger_ui::SwaggerUi;
 #[derive(OpenApi)]
 #[openapi(
     paths(
+        controllers::health_controller::health,
         controllers::auth_controller::register,
         controllers::auth_controller::login,
         controllers::user_controller::list_users,
@@ -40,6 +41,8 @@ use utoipa_swagger_ui::SwaggerUi;
             dtos::auth_dto::RegisterRequest,
             dtos::auth_dto::LoginRequest,
             dtos::auth_dto::AuthResponse,
+            dtos::common_dto::EmptyData,
+            dtos::common_dto::HealthResponse,
             dtos::user_dto::CreateUserRequest,
             dtos::user_dto::UpdateUserRequest,
             dtos::user_dto::UserResponse,
@@ -47,6 +50,8 @@ use utoipa_swagger_ui::SwaggerUi;
             dtos::payment_dto::UpdatePaymentRequest,
             dtos::payment_dto::PaymentResponse,
             utils::api_response::ApiResponse<dtos::auth_dto::AuthResponse>,
+            utils::api_response::ApiResponse<dtos::common_dto::EmptyData>,
+            utils::api_response::ApiResponse<dtos::common_dto::HealthResponse>,
             utils::api_response::ApiResponse<dtos::user_dto::UserResponse>,
             utils::api_response::ApiResponse<Vec<dtos::user_dto::UserResponse>>,
             utils::api_response::ApiResponse<dtos::payment_dto::PaymentResponse>,
@@ -57,6 +62,7 @@ use utoipa_swagger_ui::SwaggerUi;
     modifiers(&SecurityAddon),
     tags(
         (name = "Auth", description = "Authentication endpoints"),
+        (name = "System", description = "Operational endpoints"),
         (name = "Users", description = "User management endpoints"),
         (name = "Payments", description = "Payment CRUD endpoints")
     )
@@ -114,11 +120,14 @@ async fn main() -> anyhow::Result<()> {
             SwaggerUi::new("/docs")
                 .url("/api-docs/openapi.json", ApiDoc::openapi())
         )
-        .route("/health", axum::routing::get(|| async { "ok" }))
+        .route("/health", axum::routing::get(controllers::health_controller::health))
         .layer(
             ServiceBuilder::new()
                 .layer(TraceLayer::new_for_http())
-                .layer(TimeoutLayer::new(std::time::Duration::from_secs(30)))
+                .layer(TimeoutLayer::with_status_code(
+                    axum::http::StatusCode::REQUEST_TIMEOUT,
+                    std::time::Duration::from_secs(30),
+                ))
                 .layer(CorsLayer::permissive()),
         );
 

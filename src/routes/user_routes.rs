@@ -1,4 +1,4 @@
-use axum::{middleware, routing::{delete, get, post, put}, Router};
+use axum::{middleware, routing::get, Router};
 
 use crate::{config::app::AppState, controllers::user_controller, middleware::auth::jwt_auth_middleware};
 

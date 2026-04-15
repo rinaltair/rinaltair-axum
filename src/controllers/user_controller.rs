@@ -1,9 +1,10 @@
-use axum::{extract::{Path, State}, http::Request, Json};
+use axum::{extract::{Extension, Path, State}, Json};
 use uuid::Uuid;
 use validator::Validate;
 
 use crate::{
     config::app::AppState,
+    dtos::common_dto::EmptyData,
     dtos::user_dto::{CreateUserRequest, UpdateUserRequest, UserResponse},
     middleware::auth::require_admin,
     services::user_service::UserService,
@@ -19,10 +20,9 @@ use crate::{
 )]
 pub async fn list_users(
     State(state): State<AppState>,
-    request: Request<axum::body::Body>,
+    Extension(claims): Extension<Claims>,
 ) -> Result<Json<ApiResponse<Vec<UserResponse>>>, AppError> {
-    let claims = request.extensions().get::<Claims>().ok_or(AppError::Unauthorized)?;
-    require_admin(claims)?;
+    require_admin(&claims)?;
     let result = UserService::list(&state).await?;
     Ok(Json(ApiResponse::ok("users fetched", result)))
 }
@@ -38,10 +38,9 @@ pub async fn list_users(
 pub async fn get_user(
     State(state): State<AppState>,
     Path(id): Path<Uuid>,
-    request: Request<axum::body::Body>,
+    Extension(claims): Extension<Claims>,
 ) -> Result<Json<ApiResponse<UserResponse>>, AppError> {
-    let claims = request.extensions().get::<Claims>().ok_or(AppError::Unauthorized)?;
-    require_admin(claims)?;
+    require_admin(&claims)?;
     let result = UserService::get(&state, id).await?;
     Ok(Json(ApiResponse::ok("user fetched", result)))
 }
@@ -56,11 +55,10 @@ pub async fn get_user(
 )]
 pub async fn create_user(
     State(state): State<AppState>,
-    request: Request<axum::body::Body>,
+    Extension(claims): Extension<Claims>,
     Json(payload): Json<CreateUserRequest>,
 ) -> Result<Json<ApiResponse<UserResponse>>, AppError> {
-    let claims = request.extensions().get::<Claims>().ok_or(AppError::Unauthorized)?;
-    require_admin(claims)?;
+    require_admin(&claims)?;
     payload.validate()?;
     let result = UserService::create(&state, payload).await?;
     Ok(Json(ApiResponse::ok("user created", result)))
@@ -78,11 +76,10 @@ pub async fn create_user(
 pub async fn update_user(
     State(state): State<AppState>,
     Path(id): Path<Uuid>,
-    request: Request<axum::body::Body>,
+    Extension(claims): Extension<Claims>,
     Json(payload): Json<UpdateUserRequest>,
 ) -> Result<Json<ApiResponse<UserResponse>>, AppError> {
-    let claims = request.extensions().get::<Claims>().ok_or(AppError::Unauthorized)?;
-    require_admin(claims)?;
+    require_admin(&claims)?;
     payload.validate()?;
     let result = UserService::update(&state, id, payload).await?;
     Ok(Json(ApiResponse::ok("user updated", result)))
@@ -94,15 +91,14 @@ pub async fn update_user(
     tag = "Users",
     params(("id" = Uuid, Path, description = "User ID")),
     security(("bearer_auth" = [])),
-    responses((status = 200, description = "Deleted"), (status = 404, description = "Not found"))
+    responses((status = 200, description = "Deleted", body = ApiResponse<EmptyData>), (status = 404, description = "Not found"))
 )]
 pub async fn delete_user(
     State(state): State<AppState>,
     Path(id): Path<Uuid>,
-    request: Request<axum::body::Body>,
-) -> Result<Json<ApiResponse<serde_json::Value>>, AppError> {
-    let claims = request.extensions().get::<Claims>().ok_or(AppError::Unauthorized)?;
-    require_admin(claims)?;
+    Extension(claims): Extension<Claims>,
+) -> Result<Json<ApiResponse<EmptyData>>, AppError> {
+    require_admin(&claims)?;
     UserService::delete(&state, id).await?;
-    Ok(Json(ApiResponse::ok("user deleted", serde_json::json!({}))))
+    Ok(Json(ApiResponse::ok("user deleted", EmptyData {})))
 }
