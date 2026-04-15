@@ -35,11 +35,11 @@ If `DATABASE_URL` is set, it takes precedence.
 
 Migrations run automatically on startup.
 Seeders are optional and run only when `RUN_SEEDERS=true`.
+The admin seeder reads `SEED_ADMIN_PASSWORD` and hashes it before insert/update.
 
 The repo now includes:
 - `migrations/202604060001_init.sql` for base schema
 - `migrations/202604150001_add_updated_at_trigger.sql` for `updated_at` triggers
-- `seeders/001_admin_user.sql`
 - `seeders/002_sample_payments.sql`
 
 ## Run with Docker
@@ -50,9 +50,9 @@ docker compose up --build
 
 ## Default admin
 
-The migration seeds this admin user:
+When `RUN_SEEDERS=true`, the seeder creates or updates this admin user:
 - email: `admin@example.com`
-- password: replace the seeded hash with a real one before production
+- password: value from `SEED_ADMIN_PASSWORD` (default in `.env.example` is `admin123456`)
 
 ## API overview
 
