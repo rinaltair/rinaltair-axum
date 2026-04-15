@@ -54,6 +54,47 @@ When `RUN_SEEDERS=true`, the seeder creates or updates this admin user:
 - email: `admin@example.com`
 - password: value from `SEED_ADMIN_PASSWORD` (default in `.env.example` is `admin123456`)
 
+## Project structure
+
+```text
+.
+├── migrations/
+├── seeders/
+├── src/
+│   ├── config/
+│   ├── controllers/
+│   ├── dtos/
+│   ├── middleware/
+│   ├── models/
+│   ├── repositories/
+│   ├── routes/
+│   ├── seeders/
+│   ├── services/
+│   ├── utils/
+│   └── main.rs
+├── Cargo.toml
+├── Dockerfile
+├── docker-compose.yml
+└── README.md
+```
+
+- `src/main.rs`: application entrypoint; loads env, connects to PostgreSQL, runs migrations/seeders, mounts routes, and serves Swagger UI.
+- `src/config/`: app configuration and environment parsing.
+- `src/controllers/`: HTTP handlers for auth, users, payments, and health endpoints.
+- `src/dtos/`: request and response payload types used by handlers and OpenAPI docs.
+- `src/middleware/`: cross-cutting request logic, currently JWT authentication and authorization helpers.
+- `src/models/`: database-facing structs that map query results into Rust types.
+- `src/repositories/`: SQLx data access layer for `users` and `payments`.
+- `src/routes/`: Axum route registration, grouped by domain.
+- `src/seeders/`: Rust-based seeder orchestration, including password hashing for seeded admin users.
+- `src/services/`: business logic between controllers and repositories.
+- `src/utils/`: shared helpers like API response wrappers, JWT functions, password hashing, and app errors.
+- `migrations/`: schema evolution SQL files executed on startup.
+- `seeders/`: SQL seed data for non-sensitive sample data such as payments.
+- `Cargo.toml`: Rust package manifest and dependencies.
+- `Dockerfile`: container image definition for the API service.
+- `docker-compose.yml`: local multi-container setup for the app and dependencies.
+
 ## API overview
 
 ### Public
