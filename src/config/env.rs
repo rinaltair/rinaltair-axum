@@ -6,6 +6,7 @@ pub struct Env {
     pub port: u16,
     pub database_url: String,
     pub database_max_connections: u32,
+    pub run_seeders: bool,
     pub jwt_secret: String,
     pub jwt_exp_minutes: i64,
 }
@@ -22,6 +23,9 @@ impl Env {
             database_url: resolve_database_url(&app_env)?,
             database_max_connections: env::var("DATABASE_MAX_CONNECTIONS")
                 .unwrap_or_else(|_| "10".into())
+                .parse()?,
+            run_seeders: env::var("RUN_SEEDERS")
+                .unwrap_or_else(|_| "false".into())
                 .parse()?,
             jwt_secret: env::var("JWT_SECRET")?,
             jwt_exp_minutes: env::var("JWT_EXP_MINUTES")

@@ -5,6 +5,7 @@ mod middleware;
 mod models;
 mod repositories;
 mod routes;
+mod seeders;
 mod services;
 mod utils;
 
@@ -109,6 +110,10 @@ async fn main() -> anyhow::Result<()> {
         .await?;
 
     sqlx::migrate!("./migrations").run(&pool).await?;
+
+    if env.run_seeders {
+        seeders::run(&pool).await?;
+    }
 
     let state = AppState::new(env.clone(), pool);
 

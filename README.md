@@ -33,6 +33,15 @@ Database config supports two modes:
 
 If `DATABASE_URL` is set, it takes precedence.
 
+Migrations run automatically on startup.
+Seeders are optional and run only when `RUN_SEEDERS=true`.
+
+The repo now includes:
+- `migrations/202604060001_init.sql` for base schema
+- `migrations/202604150001_add_updated_at_trigger.sql` for `updated_at` triggers
+- `seeders/001_admin_user.sql`
+- `seeders/002_sample_payments.sql`
+
 ## Run with Docker
 
 ```bash
