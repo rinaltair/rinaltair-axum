@@ -103,7 +103,7 @@ async fn main() -> anyhow::Result<()> {
 
     let env = Env::from_env()?;
 
-    let pohttp://localhost:8080/ol = PgPoolOptions::new()
+    let pool = PgPoolOptions::new()
         .max_connections(env.database_max_connections)
         .connect(&env.database_url)
         .await?;
