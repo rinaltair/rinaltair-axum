@@ -27,6 +27,12 @@ The app runs on `http://localhost:8080`.
 Swagger UI is at `http://localhost:8080/docs`.
 Health check is at `http://localhost:8080/health`.
 
+Database config supports two modes:
+- `DATABASE_URL=...`
+- `APP_ENV=DEV|STG|PROD` plus matching `{ENV}_DB_HOST`, `{ENV}_DB_PORT`, `{ENV}_DB_NAME`, `{ENV}_DB_USER`, `{ENV}_DB_PASSWORD`
+
+If `DATABASE_URL` is set, it takes precedence.
+
 ## Run with Docker
 
 ```bash
